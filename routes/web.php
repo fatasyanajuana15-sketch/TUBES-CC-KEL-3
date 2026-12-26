@@ -71,6 +71,7 @@ Route::middleware(['auth', 'role:community'])->group(function () {
     Route::get('/community/activities/{activityId}/donations', [CommunityDonationController::class, 'index'])->whereNumber('activityId')->name('community.donations.index');
     Route::get('/community/activities/{activityId}/documentations', [ActivityDocumentationController::class, 'index'])->whereNumber('activityId')->name('community.activities.documentations.index');
     Route::post('/community/activities/{activityId}/documentations', [ActivityDocumentationController::class, 'store'])->whereNumber('activityId')->name('community.activities.documentations.store');
+    Route::put('/community/documentations/{id}', [ActivityDocumentationController::class, 'update'])->whereNumber('id')->name('community.documentations.update');
     Route::delete('/community/documentations/{id}', [ActivityDocumentationController::class, 'destroy'])->whereNumber('id')->name('community.documentations.destroy');
     Route::patch('/community/donations/{donationId}', [CommunityDonationController::class, 'decide'])->whereNumber('donationId')->name('community.donations.decide');
     Route::post('/community/donations/{donationId}/verify', [CommunityDonationController::class, 'verify'])->whereNumber('donationId')->name('community.donations.verify');

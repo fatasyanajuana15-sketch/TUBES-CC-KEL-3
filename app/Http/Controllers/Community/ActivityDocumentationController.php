@@ -55,4 +55,26 @@ class ActivityDocumentationController extends Controller
         return redirect()->route('community.activities.documentations.index', $activityId)
             ->with('success', 'Foto dokumentasi dihapus dari galeri.');
     }
+
+    public function update(Request $request, int $id): RedirectResponse
+    {
+        $community = $request->user()->community()->firstOrFail();
+        $documentation = $community->documentations()->findOrFail($id);
+        $data = $request->validate([
+            'file_dokumentasi' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'keterangan' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        if ($request->hasFile('file_dokumentasi')) {
+            $newPath = $request->file('file_dokumentasi')->store('galleries', 'public');
+            Storage::disk('public')->delete($documentation->file_dokumentasi);
+            $documentation->file_dokumentasi = $newPath;
+        }
+
+        $documentation->keterangan = $data['keterangan'] ?? null;
+        $documentation->save();
+
+        return redirect()->route('community.activities.documentations.index', $documentation->activity_id)
+            ->with('success', 'Dokumentasi aktivitas berhasil diperbarui.');
+    }
 }
